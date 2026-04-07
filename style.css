@@ -1,0 +1,216 @@
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(145deg, #f5f7fc 0%, #eef2f8 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem;
+      }
+
+      .taskWrapper {
+        max-width: 750px;
+        width: 100%;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 2rem;
+        box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.05);
+        backdrop-filter: blur(2px);
+        overflow: hidden;
+        transition: all 0.2s ease;
+      }
+
+      .taskHeader {
+        background: #1a2a3f;
+        padding: 1.8rem 2rem;
+        text-align: center;
+      }
+
+      .taskHeader h1 {
+        color: white;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+        font-size: 1.9rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .divider {
+        height: 4px;
+        background: linear-gradient(90deg, #ffb347, #ff7e05, #ffb347);
+        width: 100%;
+      }
+
+      .actionPanel {
+        padding: 1.8rem 2rem 1rem 2rem;
+        background: #ffffff;
+      }
+
+      .inputGroup {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .taskField {
+        flex: 2;
+        min-width: 180px;
+        padding: 0.9rem 1.2rem;
+        font-size: 1rem;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 60px;
+        outline: none;
+        transition: all 0.2s;
+        background: #fefefe;
+        color: #0f172a;
+        font-weight: 500;
+      }
+
+      .taskField:focus {
+        border-color: #ff8c42;
+        box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+      }
+
+      .primaryBtn {
+        background: #ff8c42;
+        border: none;
+        padding: 0.8rem 1.8rem;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.15s, background 0.2s;
+        box-shadow: 0 4px 8px rgba(255, 140, 66, 0.3);
+      }
+
+      .primaryBtn:hover {
+        background: #e6772e;
+        transform: scale(0.97);
+      }
+
+      .dangerBtn {
+        background: #2c3e50;
+        box-shadow: 0 4px 8px rgba(44, 62, 80, 0.2);
+      }
+
+      .dangerBtn:hover {
+        background: #1e2c3a;
+      }
+
+      .taskListContainer {
+        padding: 0rem 2rem 2rem 2rem;
+      }
+
+      .taskList {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        max-height: 480px;
+        overflow-y: auto;
+        padding-right: 0.25rem;
+      }
+
+      .taskList li {
+        background: #f9fafc;
+        border-radius: 60px;
+        padding: 0.6rem 1rem 0.6rem 1.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        border: 1px solid #e9edf2;
+        transition: all 0.2s;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      }
+
+      .taskList li:hover {
+        background: white;
+        border-color: #ffc6a0;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+      }
+
+      .taskText {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #1e293b;
+        word-break: break-word;
+        flex: 3;
+        padding: 0.3rem 0;
+      }
+
+      .btnGroup {
+        display: flex;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+      }
+
+      .editAction {
+        background: #ffecb3;
+        border: none;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #b45309;
+        cursor: pointer;
+        transition: all 0.15s;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      .editAction:hover {
+        background: #ffde8a;
+        transform: translateY(-1px);
+      }
+
+      .deleteAction {
+        background: #ffdad7;
+        border: none;
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #c2410c;
+        cursor: pointer;
+        transition: all 0.15s;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      .deleteAction:hover {
+        background: #ffb4aa;
+        transform: translateY(-1px);
+      }
+
+      .emptyMessage {
+        text-align: center;
+        padding: 2.5rem 1rem;
+        color: #94a3b8;
+        font-weight: 500;
+        background: #f8fafc;
+        border-radius: 2rem;
+        font-size: 0.95rem;
+      }
+
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #eef2f8;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #ffb27a;
+        border-radius: 10px;
+      }
